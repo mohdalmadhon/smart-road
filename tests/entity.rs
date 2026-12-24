@@ -1,5 +1,5 @@
 use smart_road::components::{Position, Vec2};
-use smart_road::entity::Entity;
+use smart_road::entity::{Entity, Dimensions};
 
 #[test]
 fn create_entity() {
@@ -11,8 +11,9 @@ fn create_entity() {
 
 #[test]
 fn add_component() {
-    let mut entity = Entity::new("test_entity".to_string());
-    entity.add(Position(Vec2 { x: 1.1, y: 2.2 }));
+    let mut e: Entity<Dimensions> = Entity::new("test_entity".to_string());
 
-    assert_eq!(entity.components.len(), 1);
+    e.add(Dimensions(Vec2::new(3.32, 2.0)));
+    
+    assert_eq!(e.components.len(), 1);
 }
