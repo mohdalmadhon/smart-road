@@ -1,0 +1,33 @@
+use std::collections::HashMap;
+
+use crate::entity::Entity;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum EntityTypes {
+    Tile,
+    Player
+}
+
+pub struct EntityManager {
+    entities: HashMap<EntityTypes, Vec<Box<Entity>>>
+}
+
+impl EntityManager {
+    pub fn new() -> Self {
+        Self {
+            entities: HashMap::new(),
+        }
+    }
+
+    pub fn add(&mut self, entity_type: EntityTypes, entity: Entity) {
+        self.entities.entry(entity_type).or_default().push(Box::new(entity));
+    }
+
+    pub fn get(&self, entity_type: EntityTypes) -> &[Box<Entity>] {
+        self.entities.get(&entity_type).map_or(&[], |list| list.as_slice())
+    }
+
+    pub fn get_mut(&mut self, entity_type: EntityTypes) -> &mut [Box<Entity>] {
+        self.entities.entry(entity_type).or_default()
+    }
+}

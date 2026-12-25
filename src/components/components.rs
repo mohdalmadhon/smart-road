@@ -37,7 +37,7 @@ impl Sub for Vec2 {
 
 pub struct Position(pub Vec2);
 
-pub struct World<T> {
-    pub positions: HashMap<Entity<T>, Position>,
-    pub animations: HashMap<Entity<T>,Sprite>
+pub struct World {
+    pub positions: HashMap<Entity, Position>,
+    pub animations: HashMap<Entity,Sprite>
 }
