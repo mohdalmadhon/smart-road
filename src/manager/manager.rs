@@ -5,13 +5,13 @@ use crate::entity::Entity;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum EntityTypes {
     Tile,
-    Player
+    Player,
 }
 
 pub struct EntityManager {
     pub entities: HashMap<EntityTypes, Vec<Box<Entity>>>,
     pub to_add: HashMap<EntityTypes, Vec<Box<Entity>>>,
-    pub to_remove: HashSet<uuid::Uuid>
+    pub to_remove: HashSet<uuid::Uuid>,
 }
 
 impl EntityManager {
@@ -19,16 +19,23 @@ impl EntityManager {
         Self {
             entities: HashMap::new(),
             to_add: HashMap::new(),
-            to_remove: HashSet::new()
+            to_remove: HashSet::new(),
         }
     }
 
-    pub fn add(&mut self, entity_type: EntityTypes, entity: Entity) {
-        self.to_add.entry(entity_type).or_default().push(Box::new(entity));
+    pub fn add(&mut self, entity_type: EntityTypes, entity: Entity) -> uuid::Uuid {
+        let id = entity.id.clone();
+        self.to_add
+            .entry(entity_type)
+            .or_default()
+            .push(Box::new(entity));
+        id
     }
 
     pub fn get(&self, entity_type: EntityTypes) -> &[Box<Entity>] {
-        self.entities.get(&entity_type).map_or(&[], |list| list.as_slice())
+        self.entities
+            .get(&entity_type)
+            .map_or(&[], |list| list.as_slice())
     }
 
     pub fn remove(&mut self, id: uuid::Uuid) {
@@ -51,5 +58,6 @@ impl EntityManager {
         }
 
         self.to_add.drain();
+        self.to_remove.drain();
     }
 }

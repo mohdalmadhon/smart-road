@@ -4,7 +4,7 @@ use smart_road::{entity::Entity, manager::*};
 fn add_entity() {
     let mut manager: EntityManager = EntityManager::new();
     let entity = Entity::new();
-    manager.add(EntityTypes::Player, entity);
+    _ = manager.add(EntityTypes::Player, entity);
     
     assert_eq!(manager.entities.len(), 0);
 
@@ -15,3 +15,17 @@ fn add_entity() {
     assert!(manager.get(EntityTypes::Tile).is_empty());
 }
 
+#[test]
+fn remove_entity() {
+    let mut manager: EntityManager = EntityManager::new();
+
+    let entity = Entity::new();
+    let id = manager.add(EntityTypes::Player, entity);
+
+    manager.update();
+    manager.remove(id);
+    assert_eq!(manager.get(EntityTypes::Player).len(), 1);
+
+    manager.update();
+    assert_eq!(manager.get(EntityTypes::Player).len(), 0);
+}
