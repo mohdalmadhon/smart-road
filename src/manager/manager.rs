@@ -37,5 +37,6 @@ impl EntityManager {
         for (t, vec) in &mut self.to_add {
             self.entities.entry(*t).or_default().append(vec);
         }
+        self.to_add.drain();
     }
 }
