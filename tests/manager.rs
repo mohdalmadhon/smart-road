@@ -6,6 +6,12 @@ fn add_entity() {
     let entity = Entity::new("test_entity".to_string());
     manager.add(EntityTypes::Player, entity);
     
-    assert_eq!(manager.get(EntityTypes::Player).len(), 1);
+    assert_eq!(manager.entities.len(), 0);
+
+    manager.update();
+
+    assert_eq!(manager.entities.len(), 1);
+    
     assert!(manager.get(EntityTypes::Tile).is_empty());
 }
+

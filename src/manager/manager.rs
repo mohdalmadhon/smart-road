@@ -32,4 +32,10 @@ impl EntityManager {
     pub fn get_mut(&mut self, entity_type: EntityTypes) -> &mut [Box<Entity>] {
         self.entities.entry(entity_type).or_default()
     }
+
+    pub fn update(&mut self) {
+        for (t, vec) in &mut self.to_add {
+            self.entities.entry(*t).or_default().append(vec);
+        }
+    }
 }
