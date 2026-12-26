@@ -9,18 +9,20 @@ pub enum EntityTypes {
 }
 
 pub struct EntityManager {
-    entities: HashMap<EntityTypes, Vec<Box<Entity>>>
+    pub entities: HashMap<EntityTypes, Vec<Box<Entity>>>,
+    pub to_add: HashMap<EntityTypes, Vec<Box<Entity>>>,
 }
 
 impl EntityManager {
     pub fn new() -> Self {
         Self {
             entities: HashMap::new(),
+            to_add: HashMap::new(),
         }
     }
 
     pub fn add(&mut self, entity_type: EntityTypes, entity: Entity) {
-        self.entities.entry(entity_type).or_default().push(Box::new(entity));
+        self.to_add.entry(entity_type).or_default().push(Box::new(entity));
     }
 
     pub fn get(&self, entity_type: EntityTypes) -> &[Box<Entity>] {
